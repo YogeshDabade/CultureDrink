@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culture Drink of Millet — Sip Daily. Gut Healthy.</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fcfaf5;
+      --card: #ffffff;
+      --ink: #1f1b16;
+      --muted: #5c5347;
+      --terracotta: #b4532a;
+      --terracotta-soft: #f6e7df;
+      --clay: #7c4727;
+      --olive: #3b5b36;
+      --olive-soft: #e8f0e6;
+      --border: #e3dacb;
+      --wa-green: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px 44px;
+    }
+
+    .flyer {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(31, 27, 22, 0.09);
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #3b2314 0%, #6b381b 100%);
+      color: #fffaf2;
+      padding: 26px 20px 24px;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: rgba(255, 250, 242, 0.16);
+      border: 1px solid rgba(255, 250, 242, 0.28);
+      color: #ffe8d2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .hero .tagline {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffd3a6;
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .section {
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .rotation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      text-transform: uppercase;
+    }
+
+    .grain-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .grain-focus {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-align: right;
+    }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .benefit-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .benefit-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .benefit-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .benefit-lead {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--clay);
+      margin-bottom: 5px;
+    }
+
+    .benefit-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    a.ref-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--olive);
+      background: var(--olive-soft);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: filter 0.15s ease;
+    }
+
+    a.ref-link:hover,
+    a.ref-link:active {
+      filter: brightness(0.95);
+    }
+
+    .cta-panel {
+      padding: 22px 18px 24px;
+      background: #fffdf9;
+      text-align: center;
+    }
+
+    .cta-panel h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cta-panel p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--wa-green);
+      color: #092415;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 15px 18px;
+      border-radius: 14px;
+      box-shadow: 0 7px 20px rgba(37, 211, 102, 0.34);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .wa-btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--card);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .wa-btn:hover,
+    .wa-btn:active {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    .wa-btn-secondary:hover,
+    .wa-btn-secondary:active {
+      background: var(--bg);
+    }
+
+    .wa-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .contacts {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contacts strong {
+      color: var(--ink);
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+  </style>
+</head>
+<body>
+  <article class="flyer">
+    <header class="hero">
+      <div class="kicker">Wild-Fermented Overnight in Clay Pots</div>
+      <h1>Culture Drink of Millet</h1>
+      <div class="tagline">Sip Daily. Gut Healthy. — 5-Day Rotation Subscription</div>
+      <div class="pill-row">
+        <span class="pill">1 Fresh Bottle Delivered Daily</span>
+        <span class="pill">100% Organic Positive Millets</span>
+        <span class="pill">Delivered Fresh to Your Doorstep</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-tag">1 Unique Grain Every Day</div>
+        <h2 class="section-title">The 5-Millet Rotation Plan</h2>
+      </div>
+
+      <div class="rotation-grid">
+        <div class="day-card">
+          <div>
+            <div class="day-label">Day 1</div>
+            <div class="grain-name">Foxtail</div>
+          </div>
+          <div class="grain-focus">Nerve &amp; Cardiac Health</div>
+        </div>
+
+        <div class="day-card">
+          <div>
+            <div class="day-label">Day 2</div>
+            <div class="grain-name">Kodo</div>
+          </div>
+          <div class="grain-focus">Blood &amp; Liver Detox</div>
+        </div>
+
+        <div class="day-card">
+          <div>
+            <div class="day-label">Day 3</div>
+            <div class="grain-name">Barnyard</div>
+          </div>
+          <div class="grain-focus">High Fiber &amp; Liver Care</div>
+        </div>
+
+        <div class="day-card">
+          <div>
+            <div class="day-label">Day 4</div>
+            <div class="grain-name">Little</div>
+          </div>
+          <div class="grain-focus">Reproductive Balance</div>
+        </div>
+
+        <div class="day-card">
+          <div>
+            <div class="day-label">Day 5</div>
+            <div class="grain-name">Browntop</div>
+          </div>
+          <div class="grain-focus">Deep Visceral Cleansing</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-tag">Backed by Published Research</div>
+        <h2 class="section-title">8 Core Health Benefits</h2>
+      </div>
+
+      <div class="benefits-list">
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-num">01</span>
+            <h3 class="benefit-title">Living Probiotic Colonization</h3>
+          </div>
+          <div class="benefit-lead">Millions of friendly living microbes that protect your tummy &amp; immunity.</div>
+          <p class="benefit-body">Lactic acid fermentation populates the drink with functional Lactobacillus strains, crowding out gut pathogens and fortifying systemic immunity.</p>
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5452258/" target="_blank" rel="noopener noreferrer">Read PMC Research Study (PMC5452258) ↗</a>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-num">02</span>
+            <h3 class="benefit-title">Unlocks Mineral Bioavailability</h3>
+          </div>
+          <div class="benefit-lead">Unlocks trapped minerals so your body can actually absorb them.</div>
+          <p class="benefit-body">Fermentation produces microbial enzymes that break down phytic acid anti-nutrients, unleashing bioavailable Iron, Calcium, and Zinc.</p>
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9193747/" target="_blank" rel="noopener noreferrer">Read PMC Research Study (PMC9193747) ↗</a>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-num">03</span>
+            <h3 class="benefit-title">Effortless Pre-Digested Comfort</h3>
+          </div>
+          <div class="benefit-lead">Deep nutrition without any heaviness, gas, or stomach bloating.</div>
+          <p class="benefit-body">Probiotic enzymes pre-digest complex starches and tough plant proteins into light, easily absorbable bio-peptides and amino acids.</p>
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11788797/" target="_blank" rel="noopener noreferrer">Read PMC Research Study (PMC11788797) ↗</a>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-num">04</span>
+            <h3 class="benefit-title">Microbiome Diversity (5-Millet)</h3>
+          </div>
+          <div class="benefit-lead">Cycling 5 millets in 5 days keeps your stomach engine resilient.</div>
+          <p class="benefit-body">Exposing your gut flora to rotating non-starch polysaccharides prevents microbial adaptation and builds diverse, thriving gut flora.</p>
+          <a class="ref-link" href="https://www.google.com/search?q=millet+fermentation+gut+microbiome+diversity+Nature" target="_blank" rel="noopener noreferrer">Read Nature Research Study ↗</a>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-num">05</span>
